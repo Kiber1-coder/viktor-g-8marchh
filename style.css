@@ -1,0 +1,104 @@
+/* Убираем стандартные отступы браузера */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  /* Нежный градиентный фон */
+  background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+  background-color: #ffdde1;
+  background-image: linear-gradient(0deg, #ffdde1 0%, #ee9ca7 100%);
+
+  /* Центрируем открытку по центру экрана */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  font-family: "Roboto", sans-serif;
+  padding: 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 500px;
+  perspective: 1000px; /* Для 3D эффекта при наведении (опционально) */
+}
+
+.card {
+  background-color: #ffffff;
+  padding: 40px 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  text-align: center;
+  opacity: 0; /* Скрыто для анимации появления */
+  animation: fadeIn 1.5s ease-out forwards;
+  transform: translateY(20px);
+  animation: slideUp 1s ease-out forwards;
+}
+
+/* Заголовок с красивым шрифтом */
+.title {
+  font-family: "Pacifico", cursive;
+  font-size: 3rem;
+  color: #d63384; /* Малиновый цвет */
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Обертка для картинки, чтобы она была красивой */
+.image-wrapper {
+  margin-bottom: 25px;
+  overflow: hidden;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.card-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+/* Легкое увеличение картинки при наведении */
+.image-wrapper:hover .card-image {
+  transform: scale(1.05);
+}
+
+/* Текст поздравления */
+.text {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #555;
+  margin-bottom: 20px;
+}
+
+/* Подпись */
+.signature {
+  font-size: 0.9rem;
+  color: #888;
+  font-style: italic;
+  margin-top: 30px;
+  border-top: 1px solid #eee;
+  padding-top: 15px;
+}
+
+/* Анимация появления снизу */
+@keyframes slideUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Адаптивность для мобильных телефонов */
+@media (max-width: 480px) {
+  .title {
+    font-size: 2.2rem;
+  }
+  .card {
+    padding: 25px 15px;
+  }
+}
